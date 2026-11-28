@@ -1,6 +1,6 @@
-# Fake Job Posting Detection System
+# ScamLens_AI — Fake Job Posting Detection
 
-A hybrid machine learning and NLP-based system that detects potentially fraudulent online job postings using TF-IDF text features, job metadata, scam-indicator features, and Streamlit.
+A professional Streamlit cybersecurity dashboard for detecting potentially fraudulent online job postings using a frozen text-only TF-IDF Linear SVM with sigmoid calibration. The interface provides secure role-based accounts, multiple detection modes, rule-based warning indicators, private account history, model insights, and local-only inference.
 
 ## 1. Project overview
 
@@ -48,25 +48,37 @@ The held-out test partition is reserved for final evaluation. It is not used for
 ## 7. System architecture
 
 ```text
-Posting text + job metadata
+Posting text
             |
             v
-Text cleanup + scam-indicator feature creation
+Canonical text cleanup
             |
             v
-Saved pipeline: TF-IDF + categorical preprocessing + numeric preprocessing
+Saved text-only pipeline: TF-IDF + sigmoid-calibrated Linear SVM
             |
             v
-Calibrated classifier -> estimated fraud risk -> selected threshold -> Streamlit result
+Estimated fraud risk -> validation-selected threshold -> Streamlit result
 ```
 
-The app loads `models/fake_job_detector.joblib` and `models/model_threshold.json`. Text normalization and deterministic feature creation happen in the app; fitted transformations and classification happen in the saved pipeline.
+The app loads `models/final_candidate/text_only_linear_svm_sigmoid_calibrated.joblib`, `models/final_candidate/threshold_config.json`, and `models/final_candidate/model_metadata.json`. Rule-based warning indicators are separate and do not alter the ML probability.
 
 ## 8. Folder structure
 
 ```text
 fake-job-detector/
 ├── app.py
+├── frontend/
+│   ├── ui.py
+│   ├── components.py
+│   ├── dashboard.py
+│   ├── pages.py
+│   └── styles.css
+├── assets/
+│   └── logo/
+│       ├── scamlens_logo.svg
+│       └── scamlens_icon.svg
+├── .streamlit/
+│   └── config.toml
 ├── data/
 │   ├── raw/
 │   │   └── DataSet.zip      # Sanitized source dataset archive
@@ -125,29 +137,74 @@ From the repository root, with the virtual environment active:
 streamlit run app.py
 ```
 
-The app needs `models/fake_job_detector.joblib` and `models/model_threshold.json`. Enter at least one posting detail and select **Check posting**. The app displays an estimated fraud risk, the threshold-based label, configured warning indicators, and safety suggestions.
+The app needs the three frozen files under `models/final_candidate/`. Enter at least one posting detail and select **Analyze posting**. The app displays an estimated fraud risk, the active threshold and mode, separate warning indicators, and safety suggestions.
 
-## 11. How to reproduce the model
+## 11. Account sign-in and roles
 
-The source dataset archive is included at `data/raw/DataSet.zip`; the processed CSV is downloaded by Git LFS. In a fresh clone, extract the archive into `data/raw` (PowerShell: `Expand-Archive -LiteralPath data/raw/DataSet.zip -DestinationPath data/raw`; Linux/macOS: `unzip data/raw/DataSet.zip -d data/raw`). Then run the notebooks in workflow order. The preprocessing notebook can regenerate the processed data. The saved hybrid classifier and calibration script also need the processed CSV and source CSV to align posting metadata.
+The first screen is the Streamlit sign-in view. Candidate and Company users can register there; Admin registration is disabled. Selecting Admin on the sign-in form does not grant access: every login checks the selected role against the role stored for that email in the SQLite account database.
 
-Run `python src/fit_app_calibrator.py` after the selected hybrid model and both datasets are available. Generate or validate the threshold configuration with `notebooks/08_threshold_optimization.ipynb`. Keep the held-out test data out of training, calibration, and threshold selection.
+This single-script Streamlit app does not define a custom `/signin` URL. Sign-in is the app's root view until an authenticated account session is established. The SQLite file defaults to `data/scamlens_auth.sqlite3`; deployments may set `SCAMLENS_AUTH_DB` to choose another local database path.
 
-## 12. Model evaluation metrics
+Passwords are stored as salted scrypt hashes. The app stores only a random, revocable session token in Streamlit session state and verifies it against the active SQLite account on each rerun. Sessions expire after 12 hours. Account records and analysis summaries are stored in `data/scamlens_auth.sqlite3`, which is ignored by Git. Analysis summaries contain the posting title, company name, result, probability, detection mode, threshold, warning indicator labels, and timestamp; full job descriptions are not stored. Each signed-in user can only query or clear their own analysis history. Admin views contain aggregate statistics and account status.
+
+### Initialize the first administrator
+
+Before the first app start, set `SCAMLENS_ADMIN_EMAIL` and `SCAMLENS_ADMIN_PASSWORD` in the process environment. For PowerShell, the following prompts for the password without echoing it:
+
+```powershell
+$env:SCAMLENS_ADMIN_EMAIL = Read-Host "Administrator email"
+$securePassword = Read-Host "Initial administrator password" -AsSecureString
+$env:SCAMLENS_ADMIN_PASSWORD = [System.Net.NetworkCredential]::new("", $securePassword).Password
+streamlit run app.py
+Remove-Item Env:SCAMLENS_ADMIN_PASSWORD
+```
+
+Use a unique password of at least 12 characters. On startup, the app creates an administrator only if the database has no admin account. Later restarts do not create duplicate administrators. Remove the password environment variable after provisioning; the email may remain configured. If the account database is lost, provision a new admin through the same environment setup.
+
+Candidate and Company accounts can be created through **Create account**. Company accounts include a basic company profile. Admins can review accounts and deactivate or reactivate them; deactivation revokes the account's active sessions. Company registration does not imply that ScamLens_AI has verified the company.
+
+### Optional local demo accounts
+
+Demo access is disabled by default. To enable it for a local development session or college demonstration, set `SCAMLENS_DEMO_MODE=true` in the same process environment before starting the app:
+
+```powershell
+$env:SCAMLENS_DEMO_MODE = "true"
+streamlit run app.py
+```
+
+With demo mode enabled, the sign-in page shows Candidate, Company, and Admin autofill buttons. They fill the normal sign-in form; selecting a demo still requires the standard password and database-role authentication. Missing demo accounts are initialized once in the configured SQLite database with salted scrypt password hashes. Existing accounts at those email addresses are left unchanged. Demo email addresses are rejected by the authentication service when demo mode is off, including if their records remain in the database. The fixed demo credentials are intentionally suitable only for local development and college demonstrations. Never enable demo mode or use these accounts in production. To disable demo access, remove the environment variable or set it to `false`; the app will hide the buttons and will not initialize demo accounts.
+
+## 12. Dashboard layout and scrolling
+
+The page header stays in normal document flow with sticky positioning, so the content below it begins at the header's natural height and needs no hard-coded offset. The main content shell has automatic height and overflow, allowing forms and cards to extend the page and scroll naturally. The Streamlit sidebar remains pinned without an extra nested viewport scrollbar.
+
+## 13. How to reproduce the model
+
+The source dataset archive is included at `data/raw/DataSet.zip`. Use the existing preprocessing and phase scripts for historical study only; the final app must load the frozen candidate under `models/final_candidate/`. The app and frozen artifacts must not be retrained or recalibrated during normal use.
+
+## 14. Model evaluation metrics
 
 The project reports accuracy, fraud precision, fraud recall, fraud F1, ROC-AUC, PR-AUC, and confusion matrices. PR-AUC and class-specific precision/recall are useful alongside accuracy because fraudulent examples are a small share of this dataset.
 
-## 13. Results summary
+## 15. Results summary
 
-On the held-out test split (3,529 postings, including 172 fraudulent examples), the validation-selected hybrid Linear SVM candidate reported 98.19% accuracy, 80.68% fraud precision, 82.56% fraud recall, 81.61% fraud F1, 98.56% ROC-AUC, and 89.58% PR-AUC. The saved calibrated model's separate default-prediction verification reported 86.62% fraud precision, 79.07% fraud recall, 82.67% fraud F1, 98.84% ROC-AUC, and 89.81% PR-AUC.
+The frozen text-only sigmoid-calibrated Linear SVM was selected using the Phase 2 validation partition.
 
-The app threshold of 0.40 was selected using training-only validation, where fraud F1 was 0.844. The reported saved-model test metrics use its default prediction rule, not the app's 0.40 threshold; they should not be read as test results for the app threshold. Full details are in [the results report](report/10_results_and_discussion.md).
+Final untouched-test metrics:
 
-## 14. Explainability
+| Mode | Threshold | Precision | Recall | F1 | PR-AUC | ROC-AUC |
+|---|---:|---:|---:|---:|---:|---:|
+| Precision focused | 0.558 | 97.56% | 62.50% | 76.19% | 86.56% | 96.77% |
+| Balanced | 0.500 | 97.70% | 66.41% | 79.07% | 86.56% | 96.77% |
+| High recall | 0.157 | 80.62% | 81.25% | 80.93% | 86.56% | 96.77% |
+
+The precision-focused and balanced test points do not maintain 80% recall. The high-recall test point does.
+
+## 16. Explainability
 
 The SHAP notebook explains sampled model outputs and summarizes feature contributions. For the calibrated Linear SVM, the reported SHAP values describe contributions to the underlying SVM decision margin, not percentage points of calibrated probability. Feature associations are not causes and do not establish that an individual posting is fraudulent or legitimate. See [the explainability report](report/explainability_report.md).
 
-## 15. Limitations
+## 17. Limitations
 
 - The data is imbalanced and may not represent current postings, all locations, industries, languages, or hiring practices.
 - False positives and false negatives are possible.
@@ -155,24 +212,62 @@ The SHAP notebook explains sampled model outputs and summarizes feature contribu
 - A model explanation describes learned associations, not proof or causality.
 - Dataset metrics describe the documented split and are not a guarantee of performance on new postings.
 
-## 16. Future scope
+## 18. Future scope
 
 - Evaluate on newer, independently sourced postings and monitor performance over time.
 - Assess performance across relevant industries, locations, and groups.
 - Review indicator patterns with human feedback and expand language coverage.
 - Document model versions, privacy-conscious feedback, and retraining procedures.
 
-## 17. Disclaimer
+## 19. Disclaimer
 
 **The prediction is a model-based risk estimate and not a final decision.** It does not verify an employer or prove that a posting is fraudulent or legitimate. Independently confirm job openings through trusted employer channels. Do not pay fees to obtain a job, and protect personal, identity, and financial information.
 
-## 18. References
+## 20. References
 
 - Vidros, S., Kolias, C., Kambourakis, G., & Akoglu, L. (2017). “Automatic detection of online recruitment frauds: Characteristics, methods, and a public dataset.” *Future Internet*, 9(1), 6. [https://doi.org/10.3390/fi9010006](https://doi.org/10.3390/fi9010006).
 - Additional literature and project-specific sources are listed in [report/13_references.md](report/13_references.md).
 - Project metrics and dataset details are documented in the files under `report/`.
 
-## 19. Author information
+## 21. Phase 4 application integration
+
+The application uses the frozen sigmoid-calibrated text-only TF-IDF Linear SVM:
+
+`models/final_candidate/text_only_linear_svm_sigmoid_calibrated.joblib`
+
+The frozen model SHA-256 is:
+
+`27c1673eabb09bebab9be45bf999e6c2ac8a89b80776a0c9ee2398aadcef5212`
+
+The app verifies this checksum and the threshold/model metadata before loading. It does not use the older hybrid production model.
+
+### Detection modes
+
+| Mode | Threshold | Validation precision | Validation recall | Test precision | Test recall |
+|---|---:|---:|---:|---:|---:|
+| Precision focused | 0.558 | 96.33% | 81.40% | 97.56% | 62.50% |
+| Balanced | 0.500 | 95.61% | 84.50% | 97.70% | 66.41% |
+| High recall | 0.157 | 74.52% | 90.70% | 80.62% | 81.25% |
+
+High recall is the default. Validation and test metrics describe the fixed academic dataset partition; they are not guarantees of real-world performance.
+
+### Text input
+
+The model accepts one `combined_text` DataFrame column produced by `src/app_services.py` and `src/preprocessing.py`. Company name is prepended to company profile text when supplied. The app does not invent or pass hybrid metadata fields to the text-only model.
+
+### Privacy
+
+Inference runs locally in the Streamlit process. Full job descriptions are not persisted or sent to an external AI service. The account database stores only analysis summaries and returned warning indicator labels for private history and application-level aggregate counts. Rule-based warning indicators are separate and do not alter ML probability.
+
+### Run the app
+
+```powershell
+cd "D:\Prajeeta\major project vscode\fake-job-detector"
+venv\Scripts\Activate.ps1
+streamlit run app.py
+```
+
+## 22. Author information
 
 - **Author:** Prajeeta Pathare
 - **Institution / department:** MITAOE

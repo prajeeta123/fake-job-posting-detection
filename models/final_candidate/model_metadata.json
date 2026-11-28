@@ -1,0 +1,35 @@
+{
+  "model_name": "Text-only TF-IDF Linear SVM with sigmoid calibration",
+  "model_type": "sklearn.calibration.CalibratedClassifierCV",
+  "base_estimator": "sklearn.svm.LinearSVC",
+  "calibration": "sigmoid",
+  "calibration_cv": "3-fold StratifiedGroupKFold on training partition",
+  "text_feature": "combined_text",
+  "tfidf": {
+    "analyzer": "word",
+    "ngram_range": [
+      1,
+      2
+    ],
+    "max_features": 10000,
+    "min_df": 2,
+    "sublinear_tf": true
+  },
+  "training_rows": 12351,
+  "validation_rows": 2647,
+  "test_rows_reserved": 2647,
+  "random_seed": 42,
+  "split_method": "Phase 1 70/15/15 duplicate-group split",
+  "preprocessing_version": "src/preprocessing.py",
+  "winner_source": "experiments\\phase2\\text_only_linear_svm_sigmoid_calibrated.joblib",
+  "checksum_sha256": "27c1673eabb09bebab9be45bf999e6c2ac8a89b80776a0c9ee2398aadcef5212",
+  "dependency_versions": {
+    "python": "3.14.7",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scikit_learn": "1.9.1",
+    "scipy": "1.18.1",
+    "xgboost": "3.4.1"
+  },
+  "test_evaluated": true
+}

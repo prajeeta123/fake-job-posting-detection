@@ -23,6 +23,10 @@ ENV/
 *.env
 !.env.example
 
+# Local authentication data (account hashes and sessions)
+data/scamlens_auth.sqlite3
+data/scamlens_auth.sqlite3-*
+
 # Operating system files
 .DS_Store
 Thumbs.db
@@ -36,6 +40,11 @@ desktop.ini
 # Generated temporary output
 output/
 reports/temp/
+
+# Local project backups and model snapshots
+/backups/
+/experiments/phase2/backups/
+/models/*.pre-*-backup.*
 
 # Keep the extracted raw CSV local; the sanitized source ZIP is tracked.
 data/raw/*.csv

@@ -1,0 +1,139 @@
+{
+  "phase": 3,
+  "model_identifier": "text_only_linear_svm_sigmoid_calibrated",
+  "artifact_source": "experiments\\phase2\\text_only_linear_svm_sigmoid_calibrated.joblib",
+  "frozen_model": "models\\final_candidate\\text_only_linear_svm_sigmoid_calibrated.joblib",
+  "model_checksum_sha256": "27c1673eabb09bebab9be45bf999e6c2ac8a89b80776a0c9ee2398aadcef5212",
+  "validation_reproduction": {
+    "precision": {
+      "threshold": 0.558,
+      "validation_precision": 0.963302752293578,
+      "validation_recall": 0.813953488372093,
+      "validation_f1": 0.8823529411764706,
+      "validation_false_positives": 4,
+      "validation_false_negatives": 24
+    },
+    "balanced": {
+      "threshold": 0.5,
+      "validation_precision": 0.956140350877193,
+      "validation_recall": 0.8449612403100775,
+      "validation_f1": 0.897119341563786,
+      "validation_false_positives": 5,
+      "validation_false_negatives": 20
+    },
+    "high_recall": {
+      "threshold": 0.157,
+      "validation_precision": 0.7452229299363057,
+      "validation_recall": 0.9069767441860465,
+      "validation_f1": 0.8181818181818182,
+      "validation_false_positives": 40,
+      "validation_false_negatives": 12
+    },
+    "pr_auc": 0.9337647209235058,
+    "roc_auc": 0.9911705487928774,
+    "brier_score": 0.00948277415136498
+  },
+  "test_metrics": {
+    "precision_focused": {
+      "threshold": 0.558,
+      "accuracy": 0.9811106913486967,
+      "fraud_precision": 0.975609756097561,
+      "fraud_recall": 0.625,
+      "fraud_f1_score": 0.7619047619047619,
+      "pr_auc": 0.8655712778735696,
+      "roc_auc": 0.9676676012306471,
+      "brier_score": 0.014624575634274398,
+      "confusion_matrix": [
+        [
+          2517,
+          2
+        ],
+        [
+          48,
+          80
+        ]
+      ],
+      "true_negatives": 2517,
+      "false_positives": 2,
+      "false_negatives": 48,
+      "true_positives": 80
+    },
+    "balanced": {
+      "threshold": 0.5,
+      "accuracy": 0.982999622213827,
+      "fraud_precision": 0.9770114942528736,
+      "fraud_recall": 0.6640625,
+      "fraud_f1_score": 0.7906976744186046,
+      "pr_auc": 0.8655712778735696,
+      "roc_auc": 0.9676676012306471,
+      "brier_score": 0.014624575634274398,
+      "confusion_matrix": [
+        [
+          2517,
+          2
+        ],
+        [
+          43,
+          85
+        ]
+      ],
+      "true_negatives": 2517,
+      "false_positives": 2,
+      "false_negatives": 43,
+      "true_positives": 85
+    },
+    "high_recall": {
+      "threshold": 0.157,
+      "accuracy": 0.9814884775217227,
+      "fraud_precision": 0.8062015503875969,
+      "fraud_recall": 0.8125,
+      "fraud_f1_score": 0.8093385214007782,
+      "pr_auc": 0.8655712778735696,
+      "roc_auc": 0.9676676012306471,
+      "brier_score": 0.014624575634274398,
+      "confusion_matrix": [
+        [
+          2494,
+          25
+        ],
+        [
+          24,
+          104
+        ]
+      ],
+      "true_negatives": 2494,
+      "false_positives": 25,
+      "false_negatives": 24,
+      "true_positives": 104
+    }
+  },
+  "error_analysis": {
+    "precision_focused_false_positives": {
+      "count": 2,
+      "missing_company_profile": 1,
+      "remote_work": 2,
+      "no_experience": 0,
+      "fee_or_payment_language": 1,
+      "short_description": 0
+    },
+    "precision_focused_false_negatives": {
+      "count": 48,
+      "missing_company_profile": 39,
+      "remote_work": 3,
+      "no_experience": 2,
+      "fee_or_payment_language": 10,
+      "short_description": 3
+    }
+  },
+  "test_rows": 2647,
+  "test_evaluation": "performed exactly once after freeze",
+  "threshold_selection": "validation only",
+  "dependency_versions": {
+    "python": "3.14.7",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scikit_learn": "1.9.1",
+    "scipy": "1.18.1",
+    "xgboost": "3.4.1"
+  }
+}

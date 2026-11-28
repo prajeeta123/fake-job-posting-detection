@@ -1,0 +1,1 @@
+"""ScamLens AI frontend modules."""

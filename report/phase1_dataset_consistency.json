@@ -1,0 +1,241 @@
+{
+  "seed": 42,
+  "rows_before_exact_deduplication": 17880,
+  "rows_after_exact_deduplication": 17645,
+  "exact_duplicates_removed": 235,
+  "before_mismatch_count": 60,
+  "after_mismatch_count": 0,
+  "mismatch_examples": [
+    {
+      "source_row_number": 1316,
+      "duplicate_group": "dup_b30db6adadf90c39d63e3d52f7d070b8d05a05041fe9d3a94dd122ba79700596",
+      "likely_causes": [
+        "HTML or HTML entity",
+        "Whitespace"
+      ],
+      "old_text_prefix": "quality assurance analyst we\u2019re always looking for highly motivated \u201cfounder-types\u201d to join us as we grow. here\u2019s what you need to know. our core values: every member of our team brings something unique to the table, but we share the same values: use your intelligence without arrogance take initiati",
+      "canonical_text_prefix": "quality assurance analyst we\u2019re always looking for highly motivated \u201cfounder-types\u201d to join us as we grow. here\u2019s what you need to know. our core values: every member of our team brings something unique to the table, but we share the same values: use your intelligence without arrogance take initiati"
+    },
+    {
+      "source_row_number": 1505,
+      "duplicate_group": "dup_c14a5f0d836e440df37c083a27dbbca24790e2dea289ff6ca637c1febf365d12",
+      "likely_causes": [
+        "HTML or HTML entity",
+        "Whitespace"
+      ],
+      "old_text_prefix": "brazil general manager we\u2019re always looking for highly motivated \u201cfounder-types\u201d to join us as we grow. here\u2019s what you need to know. our core values: every member of our team brings something unique to the table, but we share the same values: use your intelligence without arrogance take initiative,",
+      "canonical_text_prefix": "brazil general manager we\u2019re always looking for highly motivated \u201cfounder-types\u201d to join us as we grow. here\u2019s what you need to know. our core values: every member of our team brings something unique to the table, but we share the same values: use your intelligence without arrogance take initiative,"
+    },
+    {
+      "source_row_number": 1546,
+      "duplicate_group": "dup_3e020a12a88e1622206bbbb656d6ce8e8ecc89a9399ff54853adf4257da1aeff",
+      "likely_causes": [
+        "HTML or HTML entity",
+        "Whitespace"
+      ],
+      "old_text_prefix": "loan officer the intersect fund is a nonprofit organization that empowers entrepreneurs to build strong businesses so they can generate income, build assets, and spark dramatic social change in their communities. we have offices in newark, nj, new brunswick, nj, and san francisco, ca. position summa",
+      "canonical_text_prefix": "loan officer the intersect fund is a nonprofit organization that empowers entrepreneurs to build strong businesses so they can generate income, build assets, and spark dramatic social change in their communities. we have offices in newark, nj, new brunswick, nj, and san francisco, ca. position summa"
+    },
+    {
+      "source_row_number": 1870,
+      "duplicate_group": "dup_38dcf57a4b0ca9dfc7eb5e4f6f47a4e4b1d5f5c5e61781142891636e7823126b",
+      "likely_causes": [
+        "HTML or HTML entity",
+        "Whitespace"
+      ],
+      "old_text_prefix": "javascript framework architect we\u2019re always looking for highly motivated \u201cfounder-types\u201d to join us as we grow. here\u2019s what you need to know. our core values: every member of our team brings something unique to the table, but we share the same values: use your intelligence without arrogance take ini",
+      "canonical_text_prefix": "javascript framework architect we\u2019re always looking for highly motivated \u201cfounder-types\u201d to join us as we grow. here\u2019s what you need to know. our core values: every member of our team brings something unique to the table, but we share the same values: use your intelligence without arrogance take ini"
+    },
+    {
+      "source_row_number": 1961,
+      "duplicate_group": "dup_29c13ca7bfac73da0ec3985b3e80de15be88745f3199522ad169e5c3a73eae0e",
+      "likely_causes": [
+        "HTML or HTML entity",
+        "Whitespace"
+      ],
+      "old_text_prefix": "adops coordinator - political vertical we\u2019re always looking for highly motivated \u201cfounder-types\u201d to join us as we grow. here\u2019s what you need to know. our core values: every member of our team brings something unique to the table, but we share the same values: use your intelligence without arrogance ",
+      "canonical_text_prefix": "adops coordinator - political vertical we\u2019re always looking for highly motivated \u201cfounder-types\u201d to join us as we grow. here\u2019s what you need to know. our core values: every member of our team brings something unique to the table, but we share the same values: use your intelligence without arrogance "
+    },
+    {
+      "source_row_number": 2087,
+      "duplicate_group": "dup_8f4b0c31d51ff5f547eae57a2d0c520bb2d0af08833b8512df709afe76427afe",
+      "likely_causes": [
+        "HTML or HTML entity",
+        "Whitespace"
+      ],
+      "old_text_prefix": "business development executive are you someone with a stellar digital/technology sales background? do you want to work in one of the fastest growing industries in the world? one of our products is a \u2018revolution in mobile advertising\u2019. we require an experienced business development executive (bde) to",
+      "canonical_text_prefix": "business development executive are you someone with a stellar digital/technology sales background? do you want to work in one of the fastest growing industries in the world? one of our products is a \u2018revolution in mobile advertising\u2019. we require an experienced business development executive (bde) to"
+    },
+    {
+      "source_row_number": 2149,
+      "duplicate_group": "dup_efa6a700059e25e53377802c4eedf93a13ea2c9783f7ec4ee61ccd6e9efe1044",
+      "likely_causes": [
+        "HTML or HTML entity",
+        "Whitespace"
+      ],
+      "old_text_prefix": "accounting associate we\u2019re always looking for highly motivated \u201cfounder-types\u201d to join us as we grow. here\u2019s what you need to know. our core values: every member of our team brings something unique to the table, but we share the same values: use your intelligence without arrogance take initiative, a",
+      "canonical_text_prefix": "accounting associate we\u2019re always looking for highly motivated \u201cfounder-types\u201d to join us as we grow. here\u2019s what you need to know. our core values: every member of our team brings something unique to the table, but we share the same values: use your intelligence without arrogance take initiative, a"
+    },
+    {
+      "source_row_number": 2215,
+      "duplicate_group": "dup_6a71d62e8e283f880fe3a142e77be067269863964f98bbee3d42fda42b635266",
+      "likely_causes": [
+        "HTML or HTML entity",
+        "Whitespace"
+      ],
+      "old_text_prefix": "social worker the albany charter school network is a family of charter schools in the city of albany that works to prepare children for meaningful future lives \u2013 as purposeful, productive, and participatory citizens of new york, the united states, and the world. our strong and unified movement of ch",
+      "canonical_text_prefix": "social worker the albany charter school network is a family of charter schools in the city of albany that works to prepare children for meaningful future lives \u2013 as purposeful, productive, and participatory citizens of new york, the united states, and the world. our strong and unified movement of ch"
+    },
+    {
+      "source_row_number": 2231,
+      "duplicate_group": "dup_0bee2a273322d19661fb1c58ca5ce67a0a051f5ccb706897e6aa960f03692b7e",
+      "likely_causes": [
+        "HTML or HTML entity",
+        "Whitespace"
+      ],
+      "old_text_prefix": "digital & offline copywriter at futurelearn, we want to inspire learning for life. we offer a diverse selection of free, high quality online courses from some of the world\u2019s leading universities and other outstanding cultural institutions. our aim is to connect learners from all over the globe with ",
+      "canonical_text_prefix": "digital & offline copywriter at futurelearn, we want to inspire learning for life. we offer a diverse selection of free, high quality online courses from some of the world\u2019s leading universities and other outstanding cultural institutions. our aim is to connect learners from all over the globe with "
+    },
+    {
+      "source_row_number": 3223,
+      "duplicate_group": "dup_0822628209636247aec144cd1cb6b29017f72870eaac7df9151805e47ae4ff55",
+      "likely_causes": [
+        "HTML or HTML entity",
+        "Whitespace"
+      ],
+      "old_text_prefix": "mobile apps developer we are a young startup, offering a unique marketing tool for companies to broadcast themselves through a mobile app. we have strong experience in software / mobile development and one of the best products in its class. we provide an excellent working environment and flexible wo",
+      "canonical_text_prefix": "mobile apps developer we are a young startup, offering a unique marketing tool for companies to broadcast themselves through a mobile app. we have strong experience in software / mobile development and one of the best products in its class. we provide an excellent working environment and flexible wo"
+    },
+    {
+      "source_row_number": 3426,
+      "duplicate_group": "dup_26f45693eba3d317170138012dd3cab46b100787746ccc9c4f5892bb01ac5e1a",
+      "likely_causes": [
+        "HTML or HTML entity",
+        "Whitespace"
+      ],
+      "old_text_prefix": "mathematics specialist the albany charter school network is a family of charter schools in the city of albany that works to prepare children for meaningful future lives \u2013 as purposeful, productive, and participatory citizens of new york, the united states, and the world. our strong and unified movem",
+      "canonical_text_prefix": "mathematics specialist the albany charter school network is a family of charter schools in the city of albany that works to prepare children for meaningful future lives \u2013 as purposeful, productive, and participatory citizens of new york, the united states, and the world. our strong and unified movem"
+    },
+    {
+      "source_row_number": 3779,
+      "duplicate_group": "dup_d00f98c70274696a331f1fd1a501570122e8c127fa7e56d865a13e5e8e52aa3e",
+      "likely_causes": [
+        "HTML or HTML entity",
+        "Whitespace"
+      ],
+      "old_text_prefix": "adops coordinator we\u2019re always looking for highly motivated \u201cfounder-types\u201d to join us as we grow. here\u2019s what you need to know. our core values: every member of our team brings something unique to the table, but we share the same values: use your intelligence without arrogance take initiative, and ",
+      "canonical_text_prefix": "adops coordinator we\u2019re always looking for highly motivated \u201cfounder-types\u201d to join us as we grow. here\u2019s what you need to know. our core values: every member of our team brings something unique to the table, but we share the same values: use your intelligence without arrogance take initiative, and "
+    },
+    {
+      "source_row_number": 4049,
+      "duplicate_group": "dup_f19c742f2fa7ef818a457cc42fdeb1d3215e773dd62f64e2fbd216b166b455ae",
+      "likely_causes": [
+        "HTML or HTML entity",
+        "Whitespace"
+      ],
+      "old_text_prefix": "physical education teacher the albany charter school network is a family of charter schools in the city of albany that works to prepare children for meaningful future lives \u2013 as purposeful, productive, and participatory citizens of new york, the united states, and the world. our strong and unified m",
+      "canonical_text_prefix": "physical education teacher the albany charter school network is a family of charter schools in the city of albany that works to prepare children for meaningful future lives \u2013 as purposeful, productive, and participatory citizens of new york, the united states, and the world. our strong and unified m"
+    },
+    {
+      "source_row_number": 4131,
+      "duplicate_group": "dup_aa34098668541f19c5fbf0538b0345b5977ce45c7aa66c91b7dd2a020aeee5ad",
+      "likely_causes": [
+        "HTML or HTML entity",
+        "Whitespace"
+      ],
+      "old_text_prefix": "executive assistant we\u2019re always looking for highly motivated \u201cfounder-types\u201d to join us as we grow. here\u2019s what you need to know. our core values: every member of our team brings something unique to the table, but we share the same values: use your intelligence without arrogance take initiative, an",
+      "canonical_text_prefix": "executive assistant we\u2019re always looking for highly motivated \u201cfounder-types\u201d to join us as we grow. here\u2019s what you need to know. our core values: every member of our team brings something unique to the table, but we share the same values: use your intelligence without arrogance take initiative, an"
+    },
+    {
+      "source_row_number": 4376,
+      "duplicate_group": "dup_a234d26e2a881869c153c3cd79e5fe3e79020098591c8349abeb87ec75f23705",
+      "likely_causes": [
+        "HTML or HTML entity",
+        "Whitespace"
+      ],
+      "old_text_prefix": "channel sales (ny or paris) mailjet is a market leading email service provider with over 25 000 clients and rapidly expanding across europe and abroad due to its innovative approach in offering speed, deliverability and insight to sending emails through an unparalleled user experience and comprehens",
+      "canonical_text_prefix": "channel sales (ny or paris) mailjet is a market leading email service provider with over 25 000 clients and rapidly expanding across europe and abroad due to its innovative approach in offering speed, deliverability and insight to sending emails through an unparalleled user experience and comprehens"
+    },
+    {
+      "source_row_number": 4540,
+      "duplicate_group": "dup_f05e6239585dcdef28f9055363de653990f9213a67f172fead33dc5dbed45d75",
+      "likely_causes": [
+        "HTML or HTML entity",
+        "Whitespace"
+      ],
+      "old_text_prefix": "development director the albany charter school network is a family of charter schools in the city of albany that works to prepare children for meaningful future lives \u2013 as purposeful, productive, and participatory citizens of new york, the united states, and the world. our strong and unified movemen",
+      "canonical_text_prefix": "development director the albany charter school network is a family of charter schools in the city of albany that works to prepare children for meaningful future lives \u2013 as purposeful, productive, and participatory citizens of new york, the united states, and the world. our strong and unified movemen"
+    },
+    {
+      "source_row_number": 4891,
+      "duplicate_group": "dup_55bac16c027c4bb23bbeb0b2a09657ed71e2c7c4f0bb046c9477f79201c91b01",
+      "likely_causes": [
+        "HTML or HTML entity",
+        "Whitespace"
+      ],
+      "old_text_prefix": "health teacher the albany charter school network is a family of charter schools in the city of albany that works to prepare children for meaningful future lives \u2013 as purposeful, productive, and participatory citizens of new york, the united states, and the world. our strong and unified movement of c",
+      "canonical_text_prefix": "health teacher the albany charter school network is a family of charter schools in the city of albany that works to prepare children for meaningful future lives \u2013 as purposeful, productive, and participatory citizens of new york, the united states, and the world. our strong and unified movement of c"
+    },
+    {
+      "source_row_number": 4900,
+      "duplicate_group": "dup_3147241a9df6199bb74edebe8f8edbeebe9266b002a5515898994ac3d585555d",
+      "likely_causes": [
+        "HTML or HTML entity",
+        "Whitespace"
+      ],
+      "old_text_prefix": "mobile developer one design company is a digital design, strategy and development agency. we\u2019ve called chicago our home for nearly a decade, nurturing strong roots in the local art, design and development communities. we work on all sorts of projects for organizations and businesses from the small, ",
+      "canonical_text_prefix": "mobile developer one design company is a digital design,strategy and development agency. we\u2019vecalled chicago our home for nearly a decade, nurturing strong roots in the local art, designand development communities. we work on all sorts of projects for organizations and businesses from the small, loc"
+    },
+    {
+      "source_row_number": 4930,
+      "duplicate_group": "dup_c7d141609bf68c76bfe24cdcf81d1012bfe19b004767f51439f683808d8e75a8",
+      "likely_causes": [
+        "HTML or HTML entity",
+        "Whitespace"
+      ],
+      "old_text_prefix": "office manager the albany charter school network is a family of charter schools in the city of albany that works to prepare children for meaningful future lives \u2013 as purposeful, productive, and participatory citizens of new york, the united states, and the world. our strong and unified movement of c",
+      "canonical_text_prefix": "office manager the albany charter school network is a family of charter schools in the city of albany that works to prepare children for meaningful future lives \u2013 as purposeful, productive, and participatory citizens of new york, the united states, and the world. our strong and unified movement of c"
+    },
+    {
+      "source_row_number": 5071,
+      "duplicate_group": "dup_050afefe0dd8a6a922f4bfb96c882a8bc4a1178f6f0627d4ac6a33e6ab3a14f0",
+      "likely_causes": [
+        "HTML or HTML entity",
+        "Whitespace"
+      ],
+      "old_text_prefix": "mid-senior strategist/copywriter one design company is a digital design, strategy and development agency. we\u2019ve called chicago our home for nearly a decade, nurturing strong roots in the local art, design and development communities. we work on all sorts of projects for organizations and businesses ",
+      "canonical_text_prefix": "mid-senior strategist/copywriter one design company is a digital design,strategy and development agency. we\u2019vecalled chicago our home for nearly a decade, nurturing strong roots in the local art, designand development communities. we work on all sorts of projects for organizations and businesses fro"
+    }
+  ],
+  "unique_records": 15124,
+  "duplicate_records": 2521,
+  "duplicate_groups": 598,
+  "unique_duplicate_text_groups": 15722,
+  "conflicting_label_duplicate_groups": 0,
+  "fraud_legitimate_after_deduplication": {
+    "fraudulent": 858,
+    "legitimate": 16787
+  },
+  "splits": {
+    "train": {
+      "rows": 12351,
+      "fraudulent": 601,
+      "legitimate": 11750,
+      "unique_duplicate_groups": 10943
+    },
+    "validation": {
+      "rows": 2647,
+      "fraudulent": 129,
+      "legitimate": 2518,
+      "unique_duplicate_groups": 2416
+    },
+    "test": {
+      "rows": 2647,
+      "fraudulent": 128,
+      "legitimate": 2519,
+      "unique_duplicate_groups": 2363
+    }
+  },
+  "processed_rows": 17645,
+  "processed_columns": 493
+}

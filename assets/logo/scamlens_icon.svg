@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ScamLens AI icon">
+  <defs>
+    <linearGradient id="g" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8B5CF6"/>
+      <stop offset="1" stop-color="#3B82F6"/>
+    </linearGradient>
+  </defs>
+  <path d="M32 5l20 7v15c0 13.2-8.2 23.6-20 30-11.8-6.4-20-16.8-20-30V12l20-7z" fill="#111A2E" stroke="url(#g)" stroke-width="3"/>
+  <circle cx="28" cy="29" r="11" fill="none" stroke="#F8FAFC" stroke-width="4"/>
+  <path d="M36 37l10 10" stroke="url(#g)" stroke-width="5" stroke-linecap="round"/>
+  <path d="M24 29l3.5 3.5L32.5 26" fill="none" stroke="#8B5CF6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

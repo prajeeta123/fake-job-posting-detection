@@ -1,11 +1,13 @@
 {
-  "source_pipeline": "models\\best_hybrid_model.joblib",
-  "calibrated_pipeline": "models\\fake_job_detector.joblib",
-  "calibration": "sigmoid (Platt scaling)",
+  "selected_model": "linear_svm_balanced_c1",
+  "calibration": "sigmoid",
   "calibration_cv": 3,
-  "training_rows": 14116,
-  "held_out_test_rows_used": 0,
-  "positive_label": "t",
+  "outer_training_rows": 14116,
+  "validation_rows": 2824,
+  "final_test_rows": 3529,
+  "final_test_status": "evaluated exactly once after frozen selection",
+  "duplicate_group_split": "normalized combined_text",
+  "positive_label": 1,
   "label_mapping": {
     "f": 0,
     "t": 1
