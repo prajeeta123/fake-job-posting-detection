@@ -24,8 +24,12 @@ ENV/
 !.env.example
 
 # Local authentication data (account hashes and sessions)
-data/scamlens_auth.sqlite3
-data/scamlens_auth.sqlite3-*
+data/*.sqlite3
+data/*.sqlite3-*
+data/*.db
+data/*.db-*
+
+# Deployment and runtime state
 
 # Operating system files
 .DS_Store

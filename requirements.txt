@@ -1,20 +1,21 @@
 # Core data handling and scientific computing.
-pandas
-numpy
-scipy
+pandas==3.1.1
+numpy==2.5.4
+scipy==1.18.1
 
 # Machine-learning pipeline and selected estimator.
-scikit-learn>=1.9.1,<2.0
-xgboost
+scikit-learn==1.9.1
+xgboost==3.4.1
 
 # Analysis, notebook, and explanation tools used by the project.
-matplotlib
-seaborn
-shap
-joblib
-jupyter
-ipython
+matplotlib==3.11.2
+seaborn==0.13.2
+shap==0.54.1
+joblib==1.6.0
+jupyter==1.1.1
+ipython==9.18.1
 
 # Local web application and its existing input tests.
-streamlit
-pytest
+streamlit==1.67.0
+pytest==9.0.2
+reportlab==4.5.1

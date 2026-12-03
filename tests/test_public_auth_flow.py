@@ -62,6 +62,25 @@ class PublicAuthFlowTests(unittest.TestCase):
         expected_page = "Admin Dashboard" if expected_role == "admin" else "Dashboard"
         self.assertEqual(self.app.session_state["active_page"], expected_page)
 
+    def test_auth_panel_copy_tracks_each_supported_role(self):
+        self.app.button(key="landing_signin").click().run()
+        self.assertFalse(self.app.exception)
+
+        self.assertTrue(any("Find your next step with confidence" in item.value for item in self.app.markdown))
+        for role, expected_heading in (
+            ("Company", "Review postings with confidence"),
+            ("Admin", "Oversee platform activity"),
+        ):
+            self.app.selectbox(key="auth_login_role").select(role).run()
+            self.assertFalse(self.app.exception)
+            self.assertTrue(any(expected_heading in item.value for item in self.app.markdown))
+
+        self.app.radio(key="auth_view").set_value("Create account").run()
+        self.assertFalse(self.app.exception)
+        self.assertEqual(self.app.selectbox(key="auth_register_role").options, ["Candidate", "Company"])
+        self.app.selectbox(key="auth_register_role").select("Company").run()
+        self.assertTrue(any("Review postings with confidence" in item.value for item in self.app.markdown))
+
     def test_candidate_demo_signin_and_logout(self):
         self._open_demo_signin("candidate")
         self._submit_login("candidate")
@@ -74,9 +93,12 @@ class PublicAuthFlowTests(unittest.TestCase):
         self._open_demo_signin("company")
         self._submit_login("company")
 
-    def test_admin_demo_signin_routes_to_admin_dashboard(self):
-        self._open_demo_signin("admin")
-        self._submit_login("admin")
+    def test_demo_mode_never_offers_admin_demo_credentials(self):
+        self.app.button(key="landing_signin").click().run()
+        os.environ["SCAMLENS_DEMO_MODE"] = "true"
+        self.app.run()
+        self.assertFalse(any(button.key == "auth_demo_admin" for button in self.app.button))
+        self.assertNotIn("admin", auth_service.DEMO_ACCOUNTS)
 
 
 if __name__ == "__main__":

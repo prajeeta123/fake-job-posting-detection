@@ -5,6 +5,8 @@ from collections import Counter
 import pandas as pd
 import streamlit as st
 
+from frontend.i18n import t
+
 from frontend.components import empty_state, metric_card, render_donut, safety_card
 from frontend.ui import ROLE_THEMES, render_header
 
@@ -36,13 +38,13 @@ def render_dashboard(user, role, history):
     left, right = st.columns([1, 1.28], gap="small")
     with left:
         with st.container(border=True):
-            st.markdown("**Detection overview**")
-            st.caption(f"{total} analyses associated with this account")
+            st.markdown(t("**Detection overview**"))
+            st.caption(t("{total} analyses associated with this account", total=total))
             render_donut({"Potentially fraudulent": fraud, "Likely legitimate": legitimate}, role)
     with right:
         with st.container(border=True):
-            st.markdown("**Analysis activity**")
-            st.caption("Completed analyses over time · account history")
+            st.markdown(t("**Analysis activity**"))
+            st.caption(t("Completed analyses over time · account history"))
             frame = _history_frame(history)
             if frame.empty:
                 empty_state("No activity yet", "Complete an analysis to populate your timeline.", ":material/timeline:")
@@ -53,8 +55,8 @@ def render_dashboard(user, role, history):
     left, right = st.columns([1, 1.28], gap="small")
     with left:
         with st.container(border=True):
-            st.markdown("**Prediction distribution**")
-            st.caption("Binary outcomes using the selected detection threshold")
+            st.markdown(t("**Prediction distribution**"))
+            st.caption(t("Binary outcomes using the selected detection threshold"))
             if history:
                 st.bar_chart(pd.DataFrame({"Predictions": [fraud, legitimate]}, index=["Potentially fraudulent", "Likely legitimate"]), horizontal=True, height=210, color=["#F43F5E"], alt="Account prediction counts")
             else:
@@ -62,16 +64,16 @@ def render_dashboard(user, role, history):
     with right:
         with st.container(border=True):
             st.markdown("**Posting review signals**" if not candidate else "**Safety signals**")
-            st.caption("Detection mode usage and returned text indicators")
+            st.caption(t("Detection mode usage and returned text indicators"))
             if history:
                 modes = Counter(row.get("mode", "Unknown") for row in history)
-                st.bar_chart(pd.DataFrame({"Analyses": modes}), height=125, color=role_theme["secondary"], alt="Detection mode usage")
+                st.bar_chart(pd.DataFrame({t("Analyses"): {t(mode): count for mode, count in modes.items()}}), height=125, color=role_theme["secondary"], alt=t("Detection mode usage"))
                 warnings = Counter(indicator for row in history for indicator in row.get("indicators", []))
                 if warnings:
-                    st.caption("Most frequently returned indicators")
-                    st.bar_chart(pd.DataFrame({"Occurrences": dict(warnings.most_common(4))}), horizontal=True, height=155, color="#F59E0B", alt="Frequently returned warning indicators")
+                    st.caption(t("Most frequently returned indicators"))
+                    st.bar_chart(pd.DataFrame({t("Occurrences"): {t(label): count for label, count in warnings.most_common(4)}}), horizontal=True, height=155, color="#F59E0B", alt=t("Frequently returned warning indicators"))
                 else:
-                    st.caption("No configured text indicators have been returned yet.")
+                    st.caption(t("No configured text indicators have been returned yet."))
             else:
                 empty_state("Your activity appears here", "Run a posting through the analysis workspace.")
 
@@ -79,18 +81,24 @@ def render_dashboard(user, role, history):
         st.markdown("**Recent analyses**" if candidate else "**Recently screened postings**")
         if history:
             recent = pd.DataFrame(history[:5])
+            recent["prediction"] = recent["prediction"].map(t)
+            recent["mode"] = recent["mode"].map(t)
+            recent = recent[["timestamp", "title", "company", "prediction", "probability", "mode"]].rename(columns={
+                "timestamp": t("timestamp"), "title": t("title"), "company": t("company"),
+                "prediction": t("prediction"), "probability": t("Fraud probability"), "mode": t("Detection mode"),
+            })
             st.dataframe(
-                recent[["timestamp", "title", "company", "prediction", "probability", "mode"]],
+                recent,
                 hide_index=True,
                 width="stretch",
-                column_config={"probability": st.column_config.ProgressColumn("Fraud probability", min_value=0, max_value=1, format="percent")},
-                alt="Recent account analysis summaries",
+                column_config={t("Fraud probability"): st.column_config.ProgressColumn(t("Fraud probability"), min_value=0, max_value=1, format="percent")},
+                alt=t("Recent account analysis summaries"),
             )
         else:
             empty_state("No recent checks", "Your completed posting analyses will be listed here.", ":material/history:")
         if not candidate:
-            st.caption("Risk and warning indicators are review signals. Screening does not verify a company or job posting.")
+            st.caption(t("Risk and warning indicators are review signals. Screening does not verify a company or job posting."))
 
     if candidate:
         safety_card()
-    st.markdown('<div class="sl-disclaimer">Model output is an estimate. ScamLens_AI does not verify employers or companies.</div>', unsafe_allow_html=True)
+    st.markdown(t("Model output is an estimate. ScamLens_AI does not verify employers or companies."))

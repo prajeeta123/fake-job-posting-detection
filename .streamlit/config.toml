@@ -1,6 +1,12 @@
 [theme]
-base = "dark"
-primaryColor = "#8B5CF6"
+base = "light"
+primaryColor = "#7137C8"
+baseRadius = "0.75rem"
+showWidgetBorder = true
+showSidebarBorder = true
+paddingBottom = "1.5rem"
+
+[theme.dark]
 backgroundColor = "#0B0F19"
 secondaryBackgroundColor = "#121722"
 textColor = "#F1F5F9"
@@ -10,14 +16,26 @@ orangeColor = "#F59E0B"
 redColor = "#F43F5E"
 blueColor = "#3B82F6"
 violetColor = "#8B5CF6"
-baseRadius = "0.75rem"
-showWidgetBorder = true
-showSidebarBorder = true
-paddingTop = "1rem"
-paddingBottom = "1.5rem"
 
-[theme.sidebar]
-backgroundColor = "#090D16"
-secondaryBackgroundColor = "#121722"
-textColor = "#F1F5F9"
-borderColor = "#242C3A"
+[theme.dark.sidebar]
+backgroundColor = "#111827"
+secondaryBackgroundColor = "#1F2937"
+textColor = "#F8FAFC"
+borderColor = "#334155"
+
+[theme.light]
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F7F7FB"
+textColor = "#282238"
+borderColor = "#EAE7F0"
+greenColor = "#249B69"
+orangeColor = "#E5A03A"
+redColor = "#D94B55"
+blueColor = "#7137C8"
+violetColor = "#7137C8"
+
+[theme.light.sidebar]
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F7F7FB"
+textColor = "#282238"
+borderColor = "#EAE7F0"

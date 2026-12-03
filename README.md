@@ -145,7 +145,34 @@ The first screen is the Streamlit sign-in view. Candidate and Company users can 
 
 This single-script Streamlit app does not define a custom `/signin` URL. Sign-in is the app's root view until an authenticated account session is established. The SQLite file defaults to `data/scamlens_auth.sqlite3`; deployments may set `SCAMLENS_AUTH_DB` to choose another local database path.
 
-Passwords are stored as salted scrypt hashes. The app stores only a random, revocable session token in Streamlit session state and verifies it against the active SQLite account on each rerun. Sessions expire after 12 hours. Account records and analysis summaries are stored in `data/scamlens_auth.sqlite3`, which is ignored by Git. Analysis summaries contain the posting title, company name, result, probability, detection mode, threshold, warning indicator labels, and timestamp; full job descriptions are not stored. Each signed-in user can only query or clear their own analysis history. Admin views contain aggregate statistics and account status.
+Passwords are stored as salted scrypt hashes. The app stores only a random, revocable session token in Streamlit session state and verifies it against the active SQLite account on each rerun. Sessions expire after 12 hours. The existing database at `data/scamlens_auth.sqlite3` is retained and upgraded in place with additive, versioned schema migrations; existing account and analysis records are preserved. The database is ignored by Git.
+
+Analysis history stores the submitted posting fields, exact prediction probability and label, selected mode and threshold, warning indicators, model identifier, and timestamp. This can include the full job description and contact details entered in the form. Inference and storage remain local; no job text is sent to an external AI service. Each signed-in user can only retrieve or clear their own analysis and chatbot history. Admin pages show aggregate analysis statistics and account information, not private posting text. Candidate profile information is limited to account name/email. Company accounts store basic and extended company profile fields and own `job_listings` records.
+
+Candidates can search, filter, sort, and page through **My Analysis History**, open the original stored prediction details, bookmark reports in **Saved Reports**, and download a multipage PDF. Report details and exports use the saved analysis record; they do not rerun the model. Bookmarks are owner-scoped and cascade with their analysis if the candidate explicitly clears history.
+
+The scripted Candidate assistant stores the question and its response in that Candidate's account-scoped history, limited to the latest 20 exchanges. **Clear chat** deletes the saved exchanges. Do not enter passwords, one-time codes, or banking details.
+
+The SQLite schema is maintained by `utils/auth_service.py`:
+
+- `users`: unique email, salted password hash, role/status, account and company profile fields, registration/update times, and last login.
+- `auth_sessions`: hashed revocable tokens with creation and expiration timestamps.
+- `analyses`: account-owned prediction results, threshold/mode, model identifier, warning indicators, timestamps, and JSON-encoded submitted form fields.
+- `analysis_bookmarks`: candidate-owned bookmarks with a unique user/analysis pair and a composite foreign key enforcing analysis ownership.
+- `chat_messages`: account-owned scripted question/response exchanges with timestamps.
+- `schema_migrations`: applied schema version history.
+
+Candidate profile fields remain account-level. Company profile details are additive fields on `users`, while company-created jobs are stored in the separate `job_listings` table with a `company_id` foreign key.
+
+### Database backup and restore
+
+Create a consistent SQLite snapshot while the app is running with the SQLite online-backup API:
+
+```powershell
+python -c "from utils.auth_service import create_database_backup; print(create_database_backup())"
+```
+
+The snapshot is saved under the ignored `backups/` directory. If `SCAMLENS_AUTH_DB` points to a different file, set that environment variable before running the command. Keep backups private because they contain password hashes, account records, posting details, and chat history. To restore, stop Streamlit, preserve a copy of the current database, then copy the chosen snapshot over the configured database file and restart the app. Do not delete the database to apply updates; startup migrations are additive.
 
 ### Initialize the first administrator
 
@@ -231,6 +258,55 @@ The SHAP notebook explains sampled model outputs and summarizes feature contribu
 
 ## 21. Phase 4 application integration
 
+The application now includes Company account management and job listings:
+
+- Company overview with live listing totals.
+- Editable company profile.
+- Job posting creation and validation.
+- Job search, filtering, status management, editing, closing, and safe deletion.
+- Job analytics based on database records.
+- Candidate-owned analysis history and saved reports remain separated from company accounts.
+- Applications are not claimed unless an application system exists; the current interface
+  explicitly identifies application tracking as unavailable.
+
+## 22. Deployment
+
+Use Python 3.12 and the pinned dependencies in `requirements.txt`.
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+The health endpoint is `/_stcore/health`. For container deployment:
+
+```powershell
+docker build -t scamlens-ai .
+docker run --rm -p 8501:8501 scamlens-ai
+```
+
+See [Deployment Guide](docs/DEPLOYMENT_GUIDE.md).
+
+SQLite is the current local database. It is suitable for local or demonstrator
+deployment, but the filesystem may not survive Streamlit Community Cloud or container
+redeployment. Use persistent storage or migrate to a persistent database service before
+relying on deployed account data.
+
+## 23. Documentation
+
+- [User Manual](docs/USER_MANUAL.md)
+- [Demonstration Script](docs/DEMO_SCRIPT.md)
+- [Viva Question Bank](docs/VIVA_QUESTIONS.md)
+- [Deployment Guide](docs/DEPLOYMENT_GUIDE.md)
+- [System Architecture](docs/architecture/SYSTEM_ARCHITECTURE.md)
+- [Workflow Diagrams](docs/architecture/WORKFLOWS.md)
+- [Final Project Report](docs/FINAL_PROJECT_REPORT.md)
+- [Phase 5 Audit](PHASE5_AUDIT_REPORT.md)
+- [Phase 5 Tests](PHASE5_TEST_REPORT.md)
+- [Phase 5 Security](PHASE5_SECURITY_REPORT.md)
+
 The application uses the frozen sigmoid-calibrated text-only TF-IDF Linear SVM:
 
 `models/final_candidate/text_only_linear_svm_sigmoid_calibrated.joblib`
@@ -257,7 +333,7 @@ The model accepts one `combined_text` DataFrame column produced by `src/app_serv
 
 ### Privacy
 
-Inference runs locally in the Streamlit process. Full job descriptions are not persisted or sent to an external AI service. The account database stores only analysis summaries and returned warning indicator labels for private history and application-level aggregate counts. Rule-based warning indicators are separate and do not alter ML probability.
+Inference runs locally in the Streamlit process. Submitted posting fields are persisted in the local SQLite database for account history and are not sent to an external AI service. Database queries scope analysis and chat history to the signed-in account; admin analytics use aggregate data without exposing posting text. Rule-based warning indicators are separate and do not alter ML probability.
 
 ### Run the app
 
